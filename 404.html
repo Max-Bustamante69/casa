@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>casa</title>
+<style>html{background:#000;color:#8a8a92;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}body{display:grid;place-items:center;min-height:100vh;margin:0}</style>
+<p>/casa▌</p>
+<script>
+// GitHub Pages answers here for a piece the service worker does not serve yet (first visit on this device):
+// send it to the door, which asks the password and comes back to the same address.
+(function () {
+  var p = location.pathname, i = p.indexOf('/p/');
+  var base = i >= 0 ? p.slice(0, i + 1) : (p.match(/^\/[^/]+\//) || ['/'])[0];
+  location.replace(base + (i >= 0 ? '?ir=' + encodeURIComponent(p + location.search) : '') + location.hash);
+})();
+</script>
