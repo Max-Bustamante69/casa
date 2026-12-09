@@ -23,7 +23,9 @@ async function servir(req, u) {
   else if (!/\.[a-z0-9]+$/i.test(ultimo)) return Response.redirect(`${u.pathname}/${u.search}`, 301);
   const llave = await leerLlave();
   if (!llave) return req.mode === 'navigate' ? puerta(u) : new Response('', { status: 401 });
-  const r = await fetch(`${ruta}.enc`, { cache: 'no-cache' });
+  // pages and data revalidate every time (a republish shows at once); everything else uses the browser cache (GitHub Pages: 10 min,
+  // then a cheap 304), so a gallery's hundreds of images are not downloaded again on every visit
+  const r = await fetch(`${ruta}.enc`, { cache: /\.(html|json)$/.test(ruta) ? 'no-cache' : 'default' });
   if (!r.ok) return new Response('No existe en casa.', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
   const buf = await r.arrayBuffer();
   try {
